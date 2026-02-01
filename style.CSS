@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Babe</title>
+    <style>
+        :root {
+            --primary-pink: #ff758c;
+            --soft-white: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        /* The Glass Card */
+        .love-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            color: white;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .question {
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: block;
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        /* Glowing Button Animation */
+        .btn {
+            background: white;
+            color: var(--primary-pink);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating Hearts Layer */
+        .floating-emoji {
+            position: absolute;
+            pointer-events: none;
+            z-index: -1;
+            animation: fly 6s linear infinite;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="love-card">
+        <h1>I Love You ❤️</h1>
+        <p class="message">
+            "I am so incredibly lucky to have you in my life. Every moment with you feels like a gift I never want to return."
+        </p>
+        <span class="question">Will you stay by my side forever, babe?</span>
+        <br><br>
+        <button class="btn" onclick="sayYes()">Yes, Forever! ✨</button>
+    </div>
+
+    <script>
+        function createEmoji() {
+            const emojis = ['🌹', '💝', '✨', '🧸', '💏', '🌸'];
+            const e = document.createElement('div');
+            e.className = 'floating-emoji';
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            e.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(e);
+
+            setTimeout(() => e.remove(), 6000);
+        }
+
+        setInterval(createEmoji, 500);
+
+        function sayYes() {
+            alert("I promise to love you forever! ❤️💍");
+            // You can change the URL below to redirect to a special photo or video
+            // window.location.href = "your-link-here.com";
+        }
+    </script>
+</body>
+</html>

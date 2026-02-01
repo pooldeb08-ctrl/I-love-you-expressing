@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Animation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.1);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* The Heartbeat Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Floating Hearts Styling */
+        .heart {
+            position: absolute;
+            bottom: -10%;
+            font-size: 1.5rem;
+            user-select: none;
+            animation: float Up 4s linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>I Love You ❤️</h1>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Randomly pick an emoji
+            const emojis = ['❤️', '💖', '💝', '💕', '✨'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Randomize position and speed
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            
+            document.body.appendChild(heart);
+
+            // Clean up memory
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Generate a new heart every 300ms
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
